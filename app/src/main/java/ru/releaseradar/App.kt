@@ -18,6 +18,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -1454,6 +1456,7 @@ private fun ArtistAvatar(name: String, url: String?) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SettingsScreen(
     modifier: Modifier,
@@ -1485,6 +1488,7 @@ private fun SettingsScreen(
     var useMusicBrainz by remember { mutableStateOf(prefs.useMusicBrainz) }
     var checkHour by remember { mutableIntStateOf(prefs.checkHour) }
     var checkMinute by remember { mutableIntStateOf(prefs.checkMinute) }
+    var checkInterval by remember { mutableIntStateOf(prefs.checkIntervalDays) }
     var themeMode by remember { mutableStateOf(prefs.themeMode) }
     var dynamicColor by remember { mutableStateOf(prefs.dynamicColor) }
     var telegramEnabled by remember { mutableStateOf(prefs.telegramEnabled) }
@@ -1642,6 +1646,44 @@ private fun SettingsScreen(
                     )
                 }
             }
+        }
+
+        item {
+            Text(
+                stringResource(R.string.check_frequency),
+                fontWeight = FontWeight.Medium
+            )
+            Spacer(Modifier.height(6.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                listOf(
+                    1 to stringResource(R.string.frequency_daily),
+                    7 to stringResource(R.string.frequency_weekly),
+                    30 to stringResource(R.string.frequency_monthly)
+                ).forEach { (days, label) ->
+                    FilterChip(
+                        selected = checkInterval == days,
+                        onClick = {
+                            if (checkInterval != days) {
+                                checkInterval = days
+                                prefs.checkIntervalDays = days
+                                // Новый ритм считаем от ближайшего выбранного
+                                // времени, а не от старого запланированного дня.
+                                prefs.nextCheckAt = 0L
+                                Scheduler.scheduleNext(context)
+                            }
+                        },
+                        label = { Text(label, fontSize = 12.sp) }
+                    )
+                }
+            }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                stringResource(R.string.frequency_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
 
         item {

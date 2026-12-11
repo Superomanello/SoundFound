@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">SoundFound</string>
 
-    <string name="topbar_subtitle">ежедневная проверка новинок</string>
+    <string name="topbar_subtitle">проверка новинок</string>
     <string name="action_check_now">Проверить сейчас</string>
     <string name="action_settings">Настройки</string>
     <string name="tab_releases">Релизы</string>
@@ -91,6 +91,11 @@
 
     <string name="section_schedule">Расписание</string>
     <string name="check_time">Время проверки: %1$s</string>
+    <string name="check_frequency">Периодичность</string>
+    <string name="frequency_daily">Каждый день</string>
+    <string name="frequency_weekly">Раз в неделю</string>
+    <string name="frequency_monthly">Раз в месяц</string>
+    <string name="frequency_hint">Уведомления приходят после каждой проверки. Ручная проверка расписание не сдвигает.</string>
     <string name="window_days">Окно новинок: %1$d дн.</string>
     <string name="exact_alarm">Точные будильники</string>
     <string name="exact_alarm_desc">Разрешите, чтобы проверка шла ровно в заданное время.</string>

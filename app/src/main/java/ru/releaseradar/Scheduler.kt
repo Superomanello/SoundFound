@@ -12,6 +12,7 @@ import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.util.concurrent.TimeUnit
@@ -34,6 +35,7 @@ object Scheduler {
         val prefs = Settings(context)
         val next = nextPlanned(prefs)
         val triggerAt = next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        prefs.nextCheckAt = triggerAt
         val alarmManager = context.getSystemService(AlarmManager::class.java)
         val pending = PendingIntent.getBroadcast(
             context,
@@ -59,12 +61,17 @@ object Scheduler {
         val constraints = Constraints.Builder()
             .setRequiredNetworkType(NetworkType.CONNECTED)
             .build()
-        val periodic = PeriodicWorkRequestBuilder<CheckWorker>(1, TimeUnit.DAYS)
+        val periodic = PeriodicWorkRequestBuilder<CheckWorker>(
+            prefs.checkIntervalDays.toLong(),
+            TimeUnit.DAYS
+        )
             .setConstraints(constraints)
             .build()
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(
             PERIODIC_NAME,
-            ExistingPeriodicWorkPolicy.KEEP,
+            // UPDATE, а не KEEP: иначе смена периодичности не применится
+            // к уже стоящей страховочной задаче.
+            ExistingPeriodicWorkPolicy.UPDATE,
             periodic
         )
     }
@@ -81,6 +88,28 @@ object Scheduler {
 
     private fun nextPlanned(prefs: Settings): LocalDateTime {
         val now = LocalDateTime.now()
+
+        // Уже запланированное время храним в настройках: так недельная или
+        // месячная проверка не «съезжает» к первому же запуску приложения.
+        val stored = prefs.nextCheckAt
+        if (stored > 0) {
+            var next = Instant.ofEpochMilli(stored)
+                .atZone(ZoneId.systemDefault())
+                .toLocalDateTime()
+                .withHour(prefs.checkHour)
+                .withMinute(prefs.checkMinute)
+                .withSecond(0)
+                .withNano(0)
+
+            var guard = 0
+            while (!next.isAfter(now) && guard < 1000) {
+                next = next.plusDays(prefs.checkIntervalDays.toLong())
+                guard++
+            }
+            if (next.isAfter(now)) return next
+        }
+
+        // Самая первая проверка: ближайшее наступление выбранного времени.
         var next = now
             .withHour(prefs.checkHour)
             .withMinute(prefs.checkMinute)

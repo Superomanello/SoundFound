@@ -40,7 +40,7 @@ class Settings(context: Context) {
         get() = p.getInt("window_days", 45)
         set(v) = p.edit().putInt("window_days", v).apply()
 
-    // Фиксированное время ежедневной проверки
+    // Фиксированное время проверки
     var checkHour: Int
         get() = p.getInt("check_hour", 10)
         set(v) = p.edit().putInt("check_hour", v.coerceIn(0, 23)).apply()
@@ -48,6 +48,16 @@ class Settings(context: Context) {
     var checkMinute: Int
         get() = p.getInt("check_minute", 0)
         set(v) = p.edit().putInt("check_minute", v.coerceIn(0, 59)).apply()
+
+    /** Периодичность проверки в днях: 1 — каждый день, 7 — раз в неделю, 30 — раз в месяц. */
+    var checkIntervalDays: Int
+        get() = p.getInt("check_interval_days", 1).coerceIn(1, 30)
+        set(v) = p.edit().putInt("check_interval_days", v.coerceIn(1, 30)).apply()
+
+    /** Момент следующей плановой проверки, epoch millis. 0 — ещё не рассчитывали. */
+    var nextCheckAt: Long
+        get() = p.getLong("next_check_at", 0L)
+        set(v) = p.edit().putLong("next_check_at", v).apply()
 
     var lastCheck: Long
         get() = p.getLong("last_check", 0L)

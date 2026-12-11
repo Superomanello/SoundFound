@@ -3,7 +3,7 @@
 [![License: Unlicense](https://img.shields.io/badge/license-Unlicense-blue.svg)](https://unlicense.org)
 
 An Android app that checks your favourite artists for new albums, EPs and
-singles every day at a time you choose and sends a notification. The artist
+singles on the schedule you choose and sends a notification. The artist
 list is imported from a plain TXT file — one name per line.
 
 Everything runs on the phone: no server, no always-on PC, no account.
@@ -20,8 +20,8 @@ Everything runs on the phone: no server, no always-on PC, no account.
   once, even when titles differ by suffixes like “- Single” or
   “(Deluxe Edition)”.
 - **Fixed check time**: an `AlarmManager` exact alarm plus a backup
-  WorkManager job. The schedule is restored after a reboot, and the main screen
-  shows when the next check is due.
+  WorkManager job. The frequency is daily, weekly or monthly, the schedule is
+  restored after a reboot, and the main screen shows when the next check is due.
 - **No internet — the check moves an hour ahead** and retries automatically
   (up to 23 times) until the connection comes back.
 - **Search and filters**: find a release by title or artist, and narrow the
@@ -97,10 +97,10 @@ See `artists_example.txt` for a sample file.
 1. Install the APK and allow notifications.
 2. Tap **“Import TXT”** and pick a file — the app looks up every artist in the
    catalogue and stores its ID.
-3. In settings, choose the daily check time and, if you like, allow exact
-   alarms.
+3. In settings, choose the check time and frequency (daily, weekly or monthly)
+   and, if you like, allow exact alarms.
 4. Tap **“Check”** to fetch fresh releases immediately.
-5. After that the check runs on its own every day at the chosen time.
+5. After that the check runs on its own at the chosen frequency.
 
 Settings also let you pick sources, theme, the Telegram digest, export/backup
 and update checks.

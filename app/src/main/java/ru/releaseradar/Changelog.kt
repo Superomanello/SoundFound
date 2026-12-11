@@ -21,6 +21,20 @@ object Changelog {
 
     val entries: List<Entry> = listOf(
         Entry(
+            version = "1.5.3",
+            code = 18,
+            ru = listOf(
+                "Периодичность проверки: каждый день, раз в неделю или раз в месяц.",
+                "Время внутри выбранного дня остаётся прежним, его можно поменять отдельно.",
+                "Ручная проверка кнопкой расписание не сдвигает."
+            ),
+            en = listOf(
+                "Check frequency: every day, every week or every month.",
+                "The time of day stays the same and can be changed separately.",
+                "A manual check does not shift the schedule."
+            )
+        ),
+        Entry(
             version = "1.5.2",
             code = 17,
             ru = listOf(
