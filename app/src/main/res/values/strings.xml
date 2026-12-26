@@ -211,6 +211,11 @@
     <string name="notification_check_postponed_text">Интернета нет. Повторю автоматически через час.</string>
     <string name="notification_import_failed_title">Не удалось добавить артистов</string>
 
+    <string name="tg_migration_title">🎵 SoundFound переехал в Telegram!</string>
+    <string name="tg_migration_text">Теперь следить за релизами любимых артистов, слушать превью и получать дайджест удобнее в нашем Telegram-боте:\n\n@SoundFoundaCopperGod_Bot\nhttps://t.me/SoundFoundaCopperGod_Bot</string>
+    <string name="tg_migration_go">Перейти в Telegram</string>
+    <string name="tg_migration_later">Позже</string>
+
     <plurals name="telegram_digest_header">
         <item quantity="one">🎵 Новый релиз</item>
         <item quantity="other">🎵 Новые релизы: %1$d</item>

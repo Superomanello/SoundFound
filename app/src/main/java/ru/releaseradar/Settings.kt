@@ -129,4 +129,9 @@ class Settings(context: Context) {
     var lastSeenVersion: Int
         get() = p.getInt("last_seen_version", 0)
         set(v) = p.edit().putInt("last_seen_version", v).apply()
+
+    /** Уведомление о переезде в Telegram: скрываем навсегда после нажатия «Перейти». */
+    var telegramMigrationDone: Boolean
+        get() = p.getBoolean("telegram_migration_done", false)
+        set(v) = p.edit().putBoolean("telegram_migration_done", v).apply()
 }

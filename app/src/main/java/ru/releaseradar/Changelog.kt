@@ -21,6 +21,18 @@ object Changelog {
 
     val entries: List<Entry> = listOf(
         Entry(
+            version = "1.5.4",
+            code = 19,
+            ru = listOf(
+                "При запуске показывается уведомление о переезде SoundFound в Telegram.",
+                "Кнопка «Перейти в Telegram» открывает бота @SoundFoundaCopperGod_Bot."
+            ),
+            en = listOf(
+                "On launch the app shows a notice that SoundFound has moved to Telegram.",
+                "The “Open Telegram” button opens the @SoundFoundaCopperGod_Bot bot."
+            )
+        ),
+        Entry(
             version = "1.5.3",
             code = 18,
             ru = listOf(

@@ -211,6 +211,11 @@
     <string name="notification_check_postponed_text">No internet. I will retry automatically in an hour.</string>
     <string name="notification_import_failed_title">Could not add artists</string>
 
+    <string name="tg_migration_title">🎵 SoundFound has moved to Telegram!</string>
+    <string name="tg_migration_text">Now it is easier to follow new releases from your favorite artists, listen to previews and get digests in our Telegram bot:\n\n@SoundFoundaCopperGod_Bot\nhttps://t.me/SoundFoundaCopperGod_Bot</string>
+    <string name="tg_migration_go">Open Telegram</string>
+    <string name="tg_migration_later">Later</string>
+
     <plurals name="telegram_digest_header">
         <item quantity="one">🎵 New release</item>
         <item quantity="other">🎵 New releases: %1$d</item>

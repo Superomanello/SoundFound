@@ -138,6 +138,12 @@ fun App(onThemeChange: (String, Boolean) -> Unit, startInSettings: Boolean = fal
     var whatsNew by remember { mutableStateOf<List<Changelog.Entry>?>(null) }
     /** Полная история версий из настроек. */
     var showChangelog by remember { mutableStateOf(false) }
+    /** Уведомление о переезде в Telegram: показываем, пока не перешли в бота. */
+    var tgMigrationDone by remember { mutableStateOf(prefs.telegramMigrationDone) }
+    /** «Позже» — скрыть уведомление только до следующего запуска. */
+    var tgMigrationLater by remember { mutableStateOf(false) }
+    /** Проверка окна «Что изменилось» завершена — можно показывать уведомление. */
+    var changelogChecked by remember { mutableStateOf(false) }
 
     // Системная кнопка «назад»: из настроек и журнала возвращаемся на главный
     // экран, а не выходим из приложения.
@@ -173,6 +179,7 @@ fun App(onThemeChange: (String, Boolean) -> Unit, startInSettings: Boolean = fal
         } else if (seenVersion < BuildConfig.VERSION_CODE) {
             whatsNew = Changelog.newerThan(seenVersion)
         }
+        changelogChecked = true
 
         // Один раз дозаполняем фото артистам, добавленным до появления аватарок.
         if (!prefs.imageBackfillDone) {
@@ -1097,6 +1104,34 @@ fun App(onThemeChange: (String, Boolean) -> Unit, startInSettings: Boolean = fal
             entries = Changelog.entries,
             fullHistory = true,
             onDismiss = { showChangelog = false }
+        )
+    }
+
+    // Уведомление о переезде SoundFound в Telegram. Показываем при каждом
+    // запуске, пока пользователь не нажмёт «Перейти в Telegram»; после окна
+    // «Что изменилось», чтобы окна не накладывались друг на друга.
+    if (changelogChecked && whatsNew == null && !tgMigrationDone && !tgMigrationLater) {
+        val uriHandler = LocalUriHandler.current
+        val tgUrl = "https://t.me/SoundFoundaCopperGod_Bot"
+        AlertDialog(
+            onDismissRequest = { tgMigrationLater = true },
+            title = { Text(stringResource(R.string.tg_migration_title)) },
+            text = { Text(stringResource(R.string.tg_migration_text)) },
+            confirmButton = {
+                Button(onClick = {
+                    prefs.telegramMigrationDone = true
+                    tgMigrationDone = true
+                    AppLog.i("App", "Переход в Telegram-бот: $tgUrl")
+                    runCatching { uriHandler.openUri(tgUrl) }
+                }) {
+                    Text(stringResource(R.string.tg_migration_go))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { tgMigrationLater = true }) {
+                    Text(stringResource(R.string.tg_migration_later))
+                }
+            }
         )
     }
 }
